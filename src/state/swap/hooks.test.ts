@@ -1,11 +1,11 @@
 import { parse } from 'qs'
-import { ChainId, SUSHI_ADDRESS } from 'souvlaswap-core-sdk'
+import { ChainId, USDC_ADDRESS } from 'souvlaswap-core-sdk'
 
 import { Field } from './actions'
 import { queryParametersToSwapState } from './hooks'
 
 describe('hooks', () => {
-  const sushiAddress = SUSHI_ADDRESS[ChainId.ETHEREUM]
+  const sushiAddress = USDC_ADDRESS[ChainId.ETHEREUM]
   describe('#queryParametersToSwapState', () => {
     test('ETH to DAI', () => {
       expect(

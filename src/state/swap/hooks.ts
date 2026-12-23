@@ -15,7 +15,7 @@ import { useExpertModeManager, useUserSingleHopOnly } from 'app/state/user/hooks
 import { useCurrencyBalances } from 'app/state/wallet/hooks'
 import { ParsedQs } from 'qs'
 import { useCallback, useEffect, useState } from 'react'
-import { ChainId, SUSHI_ADDRESS, WNATIVE_ADDRESS } from 'souvlaswap-core-sdk'
+import { ChainId, SUSHI_ADDRESS, USDC_ADDRESS, WNATIVE_ADDRESS } from 'souvlaswap-core-sdk'
 
 // import {
 //   EstimatedSwapCall,
@@ -236,7 +236,8 @@ export function queryParametersToSwapState(parsedQs: ParsedQs, chainId: ChainId 
   let inputCurrency = parseCurrencyFromURLParameter(parsedQs.inputCurrency)
   let outputCurrency = parseCurrencyFromURLParameter(parsedQs.outputCurrency)
   const eth = chainId === ChainId.CELO ? WNATIVE_ADDRESS[chainId] : 'ETH'
-  const sushi = SUSHI_ADDRESS[chainId]
+  // Default the other side to USDC (falls back to the chain's SUSHI/SOUVLA token where there's no USDC)
+  const sushi = USDC_ADDRESS[chainId] ?? SUSHI_ADDRESS[chainId]
   if (inputCurrency === '' && outputCurrency === '') {
     inputCurrency = eth
     outputCurrency = sushi

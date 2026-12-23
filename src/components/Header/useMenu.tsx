@@ -6,7 +6,7 @@ import { Feature } from 'app/enums'
 import { featureEnabled } from 'app/functions'
 import { useActiveWeb3React } from 'app/services/web3'
 import { ReactNode, useMemo } from 'react'
-import { SUSHI_ADDRESS } from 'souvlaswap-core-sdk'
+import { SUSHI_ADDRESS, USDC_ADDRESS } from 'souvlaswap-core-sdk'
 
 export interface MenuItemLeaf {
   key: string
@@ -50,7 +50,7 @@ const useMenu: UseMenu = () => {
       {
         key: 'add-liquidity',
         title: i18n._(t`Add`),
-        link: `/add/ETH/${SUSHI_ADDRESS[chainId]}`,
+        link: `/add/ETH/${USDC_ADDRESS[chainId] ?? SUSHI_ADDRESS[chainId]}`,
       },
       // {
       //   key: 'remove-liquidity',
