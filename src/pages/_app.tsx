@@ -8,6 +8,7 @@ import { remoteLoader } from '@lingui/remote-loader'
 import { Web3ReactProvider } from '@web3-react/core'
 import Dots from 'app/components/Dots'
 import Portals from 'app/components/Portals'
+import SepoliaGuard from 'app/components/SepoliaGuard'
 import { SyncWithRedux } from 'app/components/SyncWithRedux'
 import Web3ReactManager from 'app/components/Web3ReactManager'
 import { MultichainExploitAlertModal } from 'app/features/user/MultichainExploitAlertModal'
@@ -152,8 +153,10 @@ function MyApp({ Component, pageProps, fallback, err }) {
                         <Guard>
                           {/* TODO: Added alert Jan 25. Delete component after a few months. */}
                           <MultichainExploitAlertModal />
-                          {/*@ts-ignore TYPE NEEDS FIXING*/}
-                          <Component {...pageProps} err={err} />
+                          <SepoliaGuard>
+                            {/*@ts-ignore TYPE NEEDS FIXING*/}
+                            <Component {...pageProps} err={err} />
+                          </SepoliaGuard>
                         </Guard>
                         <Portals />
                       </Layout>
