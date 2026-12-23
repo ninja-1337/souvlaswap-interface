@@ -1,6 +1,6 @@
 // Temporary one-off page: deploys SOUVLA and the Souvla Bar to Sepolia from the connected wallet.
 // Remove after deploying.
-import { ContractFactory } from '@ethersproject/contracts'
+import { Contract, ContractFactory } from '@ethersproject/contracts'
 import { Web3Provider } from '@ethersproject/providers'
 import { formatUnits, parseEther } from '@ethersproject/units'
 import Container from 'app/components/Container'
@@ -8,6 +8,8 @@ import ARTIFACTS from 'app/features/souvla-bar/artifacts.json'
 import React, { useState } from 'react'
 
 const SEPOLIA_HEX = '0xaa36a7'
+// Deployed on the first attempt (Dec 23, 2026); reused so it isn't deployed twice
+const EXISTING_SOUVLA = '0x399eE38451d868ceFf485B30aD94dc4a147b6E4A'
 
 async function getSigner() {
   const eth = (window as any).ethereum
@@ -51,9 +53,16 @@ export default function DeploySouvla() {
       add(`Deployer: ${me}`)
       add(`Balance: ${formatUnits(await signer.getBalance(), 18)} Sepolia ETH`)
 
-      add('1/3 Deploying SOUVLA… confirm in your wallet')
-      const souvla = await new ContractFactory(ARTIFACTS.SouvlaToken.abi, ARTIFACTS.SouvlaToken.bytecode, signer).deploy(me)
-      await souvla.deployed()
+      const tokenFactory = new ContractFactory(ARTIFACTS.SouvlaToken.abi, ARTIFACTS.SouvlaToken.bytecode, signer)
+      let souvla: Contract
+      if (EXISTING_SOUVLA) {
+        souvla = tokenFactory.attach(EXISTING_SOUVLA)
+        add(`1/3 Using the SOUVLA already deployed at ${EXISTING_SOUVLA}`)
+      } else {
+        add('1/3 Deploying SOUVLA… confirm in your wallet')
+        souvla = await tokenFactory.deploy(me)
+        await souvla.deployed()
+      }
       add(`SOUVLA: ${souvla.address}`)
       setAddresses((a) => ({ ...a, souvla: souvla.address }))
 
