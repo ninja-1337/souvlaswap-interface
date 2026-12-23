@@ -31,6 +31,7 @@ const Mobile: FC = () => {
             <Link href="/swap" passHref={true}>
               <Image
                 src="/images/logo-icon.png"
+                unoptimized
                 alt="SouvlaSwap logo"
                 width="28px"
                 height="28px"

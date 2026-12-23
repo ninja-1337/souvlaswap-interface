@@ -27,6 +27,7 @@ const Footer = () => {
               <div className="">
                 <Image
                   src="/images/logo-icon.png"
+                  unoptimized
                   alt="SouvlaSwap logo"
                   width="32px"
                   height="32px"

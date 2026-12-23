@@ -32,6 +32,7 @@ const Desktop: FC = () => {
                 <div className="flex items-center w-7 mr-4">
                   <Image
                     src="/images/logo-icon.png"
+                    unoptimized
                     alt="SouvlaSwap logo"
                     width="28px"
                     height="28px"
