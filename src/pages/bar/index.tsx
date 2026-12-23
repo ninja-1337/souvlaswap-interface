@@ -5,37 +5,25 @@ import Button from 'app/components/Button'
 import Container from 'app/components/Container'
 import Dots from 'app/components/Dots'
 import Input from 'app/components/Input'
-import { XSUSHI } from 'app/config/tokens'
+import { SEPOLIA_EXPLORER, SOUVLA_BAR_SEPOLIA } from 'app/config/souvla'
+import useSouvlaBar, { formatSouvla, parseSouvla } from 'app/features/souvla-bar/useSouvlaBar'
 import { classNames } from 'app/functions'
-import { aprToApy } from 'app/functions/convert/apyApr'
-import { tryParseAmount } from 'app/functions/parse'
-import { ApprovalState, useApproveCallback } from 'app/hooks/useApproveCallback'
-import useSushiBar from 'app/hooks/useSushiBar'
-import TransactionFailedModal from 'app/modals/TransactionFailedModal'
-import { useFactory, useNativePrice, useOneDayBlock, useTokens } from 'app/services/graph/hooks'
-import { useBar } from 'app/services/graph/hooks/bar'
 import { useActiveWeb3React } from 'app/services/web3'
 import { useWalletModalToggle } from 'app/state/application/hooks'
-import { useTokenBalance } from 'app/state/wallet/hooks'
 import Head from 'next/head'
 import Image from 'next/image'
 import React, { useState } from 'react'
-import { BAR_ADDRESS, ChainId, SUSHI, ZERO } from 'souvlaswap-core-sdk'
 
 const INPUT_CHAR_LIMIT = 18
 
 const sendTx = async (txFunc: () => Promise<any>): Promise<boolean> => {
-  let success = true
   try {
-    const ret = await txFunc()
-    if (ret?.error) {
-      success = false
-    }
+    await txFunc()
+    return true
   } catch (e) {
     console.error(e)
-    success = false
+    return false
   }
-  return success
 }
 
 const tabStyle = 'flex justify-center items-center h-full w-full rounded-lg cursor-pointer text-sm md:text-base'
@@ -52,113 +40,63 @@ const buttonStyleConnectWallet = `${buttonStyle} text-high-emphesis bg-blue hove
 export default function Stake() {
   const { i18n } = useLingui()
   const { account } = useActiveWeb3React()
-  const sushiBalance = useTokenBalance(account ?? undefined, SUSHI[ChainId.KOVAN])
-  const xSushiBalance = useTokenBalance(account ?? undefined, XSUSHI)
-
-  const { enter, leave } = useSushiBar()
+  const bar = useSouvlaBar(account)
+  const sushiBalance = bar.souvlaBalance
+  const xSushiBalance = bar.xSouvlaBalance
 
   const walletConnected = !!account
   const toggleWalletModal = useWalletModalToggle()
 
   const [activeTab, setActiveTab] = useState(0)
-  const [modalOpen, setModalOpen] = useState(false)
 
   const [input, setInput] = useState<string>('')
-  const [usingBalance, setUsingBalance] = useState(false)
 
   const balance = activeTab === 0 ? sushiBalance : xSushiBalance
+  const formattedBalance = formatSouvla(balance)
+  const parsedAmount = parseSouvla(input)
 
-  const formattedBalance = balance?.toSignificant(4)
-
-  const parsedAmount = usingBalance ? balance : tryParseAmount(input, balance?.currency)
-
-  const [approvalState, approve] = useApproveCallback(parsedAmount, BAR_ADDRESS[ChainId.ETHEREUM])
+  const needsApproval =
+    activeTab === 0 && !!parsedAmount && !!bar.allowance && bar.allowance.lt(parsedAmount)
+  const [approving, setApproving] = useState(false)
 
   const handleInput = (v: string) => {
     if (v.length <= INPUT_CHAR_LIMIT) {
-      setUsingBalance(false)
       setInput(v)
     }
   }
 
   const handleClickMax = () => {
-    // @ts-ignore TYPE NEEDS FIXING
-    setInput(parsedAmount ? parsedAmount.toSignificant(balance.currency.decimals).substring(0, INPUT_CHAR_LIMIT) : '')
-    setUsingBalance(true)
+    setInput(balance ? formatSouvla(balance, 18).replace(/,/g, '').substring(0, INPUT_CHAR_LIMIT) : '')
   }
 
-  // @ts-ignore TYPE NEEDS FIXING
-  const insufficientFunds = (balance && balance.equalTo(ZERO)) || parsedAmount?.greaterThan(balance)
+  const insufficientFunds = !!parsedAmount && (!balance || balance.isZero() || parsedAmount.gt(balance))
 
-  const inputError = insufficientFunds
+  const inputError = walletConnected && insufficientFunds
 
   const [pendingTx, setPendingTx] = useState(false)
 
-  const buttonDisabled = !input || pendingTx || (parsedAmount && parsedAmount.equalTo(ZERO))
+  const buttonDisabled = !bar.deployed || !input || pendingTx || !parsedAmount
 
-  const handleClickButton = async () => {
-    if (buttonDisabled) return
-
-    if (!walletConnected) {
-      toggleWalletModal()
-    } else {
-      setPendingTx(true)
-
-      if (activeTab === 0) {
-        if (approvalState === ApprovalState.NOT_APPROVED) {
-          const success = await sendTx(() => approve())
-          if (!success) {
-            setPendingTx(false)
-            // setModalOpen(true)
-            return
-          }
-        }
-        const success = await sendTx(() => enter(parsedAmount))
-        if (!success) {
-          setPendingTx(false)
-          // setModalOpen(true)
-          return
-        }
-      } else if (activeTab === 1) {
-        const success = await sendTx(() => leave(parsedAmount))
-        if (!success) {
-          setPendingTx(false)
-          // setModalOpen(true)
-          return
-        }
-      }
-
-      handleInput('')
-      setPendingTx(false)
-    }
+  const handleApprove = async () => {
+    setApproving(true)
+    await sendTx(() => bar.approve())
+    setApproving(false)
   }
 
-  const block1d = useOneDayBlock({ chainId: ChainId.ETHEREUM })
+  const handleClickButton = async () => {
+    if (!walletConnected) {
+      toggleWalletModal()
+      return
+    }
+    if (buttonDisabled || !parsedAmount) return
+    setPendingTx(true)
+    const success = await sendTx(() => (activeTab === 0 ? bar.enter(parsedAmount) : bar.leave(parsedAmount)))
+    setPendingTx(false)
+    if (success) handleInput('')
+  }
 
-  const exchange = useFactory({ chainId: ChainId.ETHEREUM })
-
-  const exchange1d = useFactory({
-    chainId: ChainId.ETHEREUM,
-    variables: {
-      block: block1d,
-    },
-    shouldFetch: !!block1d,
-  })
-
-  const ethPrice = useNativePrice({ chainId: ChainId.ETHEREUM })
-
-  const xSushi = useTokens({
-    chainId: ChainId.ETHEREUM,
-    variables: { where: { id: XSUSHI.address.toLowerCase() } },
-  })?.[0]
-
-  const bar = useBar()
-
-  const [xSushiPrice] = [xSushi?.derivedETH * ethPrice, xSushi?.derivedETH * ethPrice * bar?.totalSupply]
-
-  const APY1d = aprToApy(
-    (((exchange?.volumeUSD - exchange1d?.volumeUSD) * 0.0005 * 365.25) / (bar?.totalSupply * xSushiPrice)) * 100 ?? 0
-  )
+  const rateText =
+    bar.ratio !== undefined ? `1 xSOUVLA = ${bar.ratio.toFixed(4)} SOUVLA` : bar.deployed ? 'Loading rate…' : 'Not deployed yet'
 
   return (
     <Container id="bar-page" className="py-4 md:py-8 lg:py-12" maxWidth="full">
@@ -169,17 +107,17 @@ export default function Stake() {
           name="description"
           content="Stake SOUVLA in return for xSOUVLA, an interest bearing and fungible ERC20 token designed to share revenue generated by all SOUVLA products."
         />
-        <meta key="twitter:url" name="twitter:url" content="https://app.sushi.com/stake" />
-        <meta key="twitter:title" name="twitter:title" content="STAKE SUSHI" />
+        <meta key="twitter:url" name="twitter:url" content="https://souvlaswap-interface.vercel.app/bar" />
+        <meta key="twitter:title" name="twitter:title" content="STAKE SOUVLA" />
         <meta
           key="twitter:description"
           name="twitter:description"
           content="Stake SOUVLA in return for xSOUVLA, an interest bearing and fungible ERC20 token designed to share revenue generated by all SOUVLA products."
         />
-        <meta key="twitter:image" name="twitter:image" content="https://app.sushi.com/images/xsushi-sign.png" />
+        <meta key="twitter:image" name="twitter:image" content="https://souvlaswap-interface.vercel.app/images/xsushi-sign.png" />
         <meta key="og:title" property="og:title" content="STAKE SOUVLA" />
-        <meta key="og:url" property="og:url" content="https://app.sushi.com/stake" />
-        <meta key="og:image" property="og:image" content="https://app.sushi.com/images/xsushi-sign.png" />
+        <meta key="og:url" property="og:url" content="https://souvlaswap-interface.vercel.app/bar" />
+        <meta key="og:image" property="og:image" content="https://souvlaswap-interface.vercel.app/images/xsushi-sign.png" />
         <meta
           key="og:description"
           property="og:description"
@@ -198,8 +136,7 @@ export default function Stake() {
                             </div> */}
             </div>
             <div className="max-w-lg pr-3 mb-2 text-sm leading-5 text-gray-500 md:text-base md:mb-4 md:pr-0">
-              {i18n._(t`For every swap on the exchange on every chain, 0.05% of the swap fees are distributed as SOUVLA
-                                proportional to your share of the SouvlaBar. When your SOUVLA is staked into the SouvlaBar, you receive
+              {i18n._(t`Swap fees are distributed as SOUVLA proportional to your share of the SouvlaBar. When your SOUVLA is staked into the SouvlaBar, you receive
                                 xSOUVLA in return for voting rights and a fully composable token that can interact with other protocols.
                                 Your xSOUVLA is continuously compounding, when you unstake you will receive all the originally deposited
                                 SOUVLA and any additional from fees.`)}
@@ -219,8 +156,8 @@ export default function Stake() {
           </div>
           <div className="hidden px-8 ml-6 md:block w-72">
             <Image
-              src="https://raw.githubusercontent.com/ninja-1337/souvlaswap-interface/4bf5c4bab246964655e6b89af052e14be90b6165/public/images/xsushi-sign.png"
-              alt="xSUSHI sign"
+              src="/images/xsushi-sign.png"
+              alt="xSOUVLA sign"
               width="100%"
               height="100%"
               layout="responsive"
@@ -235,13 +172,13 @@ export default function Stake() {
                 <div className="flex flex-col">
                   <div className="flex items-center justify-center mb-4 flex-nowrap md:mb-2">
                     <p className="text-sm font-bold whitespace-nowrap md:text-lg md:leading-5 text-high-emphesis">
-                      {i18n._(t`Staking APR`)}{' '}
+                      {i18n._(t`xSOUVLA rate`)}{' '}
                     </p>
                     {/* <img className="ml-3 cursor-pointer" src={MoreInfoSymbol} alt={'more info'} /> */}
                   </div>
                   <div className="flex">
                     <a
-                      href={`https://analytics.sushi.com/bar`}
+                      href={`${SEPOLIA_EXPLORER}/token/${SOUVLA_BAR_SEPOLIA}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className={`
@@ -255,17 +192,16 @@ export default function Stake() {
                 </div>
                 <div className="flex flex-col">
                   <p className="mb-1 text-lg font-bold text-right text-high-emphesis md:text-3xl">
-                    {`${APY1d ? APY1d.toFixed(2) + '%' : i18n._(t`Loading...`)}`}
+                    {bar.ratio !== undefined ? bar.ratio.toFixed(4) : bar.deployed ? i18n._(t`Loading...`) : '-'}
                   </p>
                   <p className="w-32 text-sm text-right text-primary md:w-64 md:text-base">
-                    {i18n._(t`Yesterday's APR`)}
+                    {bar.totalStaked ? `${bar.totalStaked} SOUVLA staked · Sepolia` : i18n._(t`SOUVLA per xSOUVLA · Sepolia`)}
                   </p>
                 </div>
               </div>
             </div>
             <div>
-              <TransactionFailedModal isOpen={modalOpen} onDismiss={() => setModalOpen(false)} />
-              <div className="w-full max-w-xl px-3 pt-2 pb-6 rounded bg-dark-900 md:pb-9 md:pt-4 md:px-8">
+                            <div className="w-full max-w-xl px-3 pt-2 pb-6 rounded bg-dark-900 md:pb-9 md:pt-4 md:px-8">
                 <div className="flex w-full rounded h-14 bg-dark-800">
                   <div
                     className="h-full w-6/12 p-0.5"
@@ -295,7 +231,7 @@ export default function Stake() {
                     {activeTab === 0 ? i18n._(t`Stake SOUVLA`) : i18n._(t`Unstake`)}
                   </p>
                   <div className="border-gradient-r-pink-red-light-brown-dark-pink-red border-transparent border-solid border rounded-3xl px-4 md:px-3.5 py-1.5 md:py-0.5 text-high-emphesis text-xs font-medium md:text-base md:font-normal">
-                    {`1 xSOUVLA = ${Number(bar?.ratio ?? 0)?.toFixed(4)} SOUVLA`}
+                    {rateText}
                   </div>
                 </div>
 
@@ -340,14 +276,13 @@ export default function Stake() {
                     </div>
                   </div>
                 </div>
-                {(approvalState === ApprovalState.NOT_APPROVED || approvalState === ApprovalState.PENDING) &&
-                activeTab === 0 ? (
+                {walletConnected && needsApproval ? (
                   <Button
                     className={`${buttonStyle} text-high-emphesis bg-blue hover:bg-opacity-90`}
-                    disabled={approvalState === ApprovalState.PENDING}
-                    onClick={approve}
+                    disabled={approving}
+                    onClick={handleApprove}
                   >
-                    {approvalState === ApprovalState.PENDING ? (
+                    {approving ? (
                       <Dots>{i18n._(t`Approving`)} </Dots>
                     ) : (
                       i18n._(t`Approve`)
@@ -365,10 +300,14 @@ export default function Stake() {
                         : buttonStyleEnabled
                     }
                     onClick={handleClickButton}
-                    disabled={buttonDisabled || inputError}
+                    disabled={walletConnected && (buttonDisabled || inputError)}
                   >
                     {!walletConnected
                       ? i18n._(t`Connect Wallet`)
+                      : !bar.deployed
+                      ? i18n._(t`Not deployed yet`)
+                      : pendingTx
+                      ? i18n._(t`Confirm in your wallet…`)
                       : !input
                       ? i18n._(t`Enter Amount`)
                       : insufficientFunds
@@ -391,14 +330,14 @@ export default function Stake() {
                   <div className="flex items-center space-x-4">
                     <Image
                       className="max-w-10 md:max-w-16 -ml-1 mr-1 md:mr-2 -mb-1.5 rounded"
-                      src="https://app.sushi.com/images/tokens/xsushi-square.jpg"
+                      src="/images/logo-icon.png"
                       alt="xSOUVLA"
                       width={64}
                       height={64}
                     />
                     <div className="flex flex-col justify-center">
                       <p className="text-sm font-bold md:text-lg text-high-emphesis">
-                        {xSushiBalance ? xSushiBalance.toSignificant(4) : '-'}
+                        {formatSouvla(xSushiBalance)}
                       </p>
                       <p className="text-sm md:text-base text-primary">xSOUVLA</p>
                     </div>
@@ -415,14 +354,14 @@ export default function Stake() {
                   <div className="flex items-center ml-8 space-x-4 md:ml-0">
                     <Image
                       className="max-w-10 md:max-w-16 -ml-1 mr-1 md:mr-2 -mb-1.5 rounded"
-                      src="https://app.sushi.com/images/tokens/sushi-square.jpg"
+                      src="/images/logo-icon.png"
                       alt="SOUVLA"
                       width={64}
                       height={64}
                     />
                     <div className="flex flex-col justify-center">
                       <p className="text-sm font-bold md:text-lg text-high-emphesis">
-                        {sushiBalance ? sushiBalance.toSignificant(4) : '-'}
+                        {formatSouvla(sushiBalance)}
                       </p>
                       <p className="text-sm md:text-base text-primary">SOUVLA</p>
                     </div>
@@ -441,7 +380,7 @@ export default function Stake() {
                     </div> */}
                   {account && (
                     <a
-                      href={`https://analytics.sushi.com/users/${account}`}
+                      href={`${SEPOLIA_EXPLORER}/token/${SOUVLA_BAR_SEPOLIA}?a=${account}`}
                       target="_blank"
                       rel="noreferrer noopener"
                       className={`

@@ -47,7 +47,7 @@ enum FarmFilter {
   All = 'All Farms',
   Portfolio = 'Your Farms',
   Kashi = 'Kashi Farms',
-  Sushi = 'Sushi Farms',
+  Sushi = 'SouvlaSwap Farms',
   Old = 'Old Farms',
 }
 
@@ -81,7 +81,7 @@ const OnsenFilter = () => {
         ) : undefined,
       [FarmFilter.Sushi]:
         chainId === ChainId.ETHEREUM ? (
-          <MenuLink href={'/farm?filter=sushi'} label={i18n._(t`SushiSwap Farms`)} />
+          <MenuLink href={'/farm?filter=sushi'} label={i18n._(t`SouvlaSwap Farms`)} />
         ) : undefined,
       // @ts-ignore TYPE NEEDS FIXING
       [FarmFilter.Old]: [ChainId.CELO].includes(chainId) ? (

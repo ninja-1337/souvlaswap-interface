@@ -1,5 +1,5 @@
 import Typography from 'app/components/Typography'
-import CurrencyInputPanel from 'app/features/legacy/limit-order/CurrencyInputPanel'
+import CurrencyInputPanel from 'app/features/inari/CurrencyInputPanel'
 import React, { FC } from 'react'
 
 interface OutputPanelProps {

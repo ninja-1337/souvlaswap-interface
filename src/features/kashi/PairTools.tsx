@@ -1,6 +1,7 @@
 import { i18n } from '@lingui/core'
 import { t } from '@lingui/macro'
-import { ACTION_ACCRUE } from '@sushiswap/kashi-sdk'
+// Kashi cook action id for accrue (was imported from @sushiswap/kashi-sdk, no longer on npm)
+const ACTION_ACCRUE = 8
 import React, { useMemo } from 'react'
 
 import Button from '../../components/Button'

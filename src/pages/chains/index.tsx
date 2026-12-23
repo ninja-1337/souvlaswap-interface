@@ -39,5 +39,11 @@ export default function Status({ fallbackData }) {
 }
 
 export async function getStaticProps() {
-  return { props: { fallbackData: await getChains() } }
+  // The chain list comes from a remote API; don't fail the whole build if it's unreachable
+  try {
+    return { props: { fallbackData: await getChains() }, revalidate: 3600 }
+  } catch (err) {
+    console.warn('getChains failed at build time', err)
+    return { props: { fallbackData: [] }, revalidate: 60 }
+  }
 }

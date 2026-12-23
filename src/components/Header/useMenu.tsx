@@ -1,7 +1,7 @@
-import { GlobeIcon, SwitchVerticalIcon, TrendingUpIcon } from '@heroicons/react/outline'
+import { GlobeIcon, SwitchVerticalIcon } from '@heroicons/react/outline'
 import { t } from '@lingui/macro'
 import { useLingui } from '@lingui/react'
-import { PoolIcon, RocketIcon, WalletIcon } from 'app/components/Icon'
+import { PoolIcon, WalletIcon } from 'app/components/Icon'
 import { Feature } from 'app/enums'
 import { featureEnabled } from 'app/functions'
 import { useActiveWeb3React } from 'app/services/web3'
@@ -34,32 +34,11 @@ const useMenu: UseMenu = () => {
     if (!chainId) return []
 
     // By default show just a swap button
-    let tradeMenu: MenuItem = {
+    const tradeMenu: MenuItem = {
       key: 'swap',
       title: i18n._(t`Swap`),
       link: '/swap',
       icon: <SwitchVerticalIcon width={20} />,
-    }
-
-    // If limit orders is enabled, replace swap button with a submenu under trade
-    if (featureEnabled(Feature.LIMIT_ORDERS, chainId)) {
-      tradeMenu = {
-        key: 'trade',
-        title: i18n._(t`Trade`),
-        icon: <SwitchVerticalIcon width={20} />,
-        items: [
-          {
-            key: 'swap',
-            title: i18n._(t`Swap`),
-            link: '/swap',
-          },
-          {
-            key: 'limit',
-            title: i18n._(t`Limit order`),
-            link: '/limit-order',
-          },
-        ],
-      }
     }
 
     const poolMenu = [
@@ -85,22 +64,12 @@ const useMenu: UseMenu = () => {
       },
     ]
 
-    if (featureEnabled(Feature.MIGRATE, chainId)) {
-      poolMenu.push({
-        key: 'migrate',
-        title: i18n._(t`Migrate`),
-        link: '/migrate',
-      })
-    }
-
     const exploreMenu: MenuItemLeaf[] = []
-    if (featureEnabled(Feature.VESTING, chainId)) {
-      exploreMenu.push({
-        key: 'stake',
-        title: i18n._(t`xSOUVLA`),
-        link: '/stake',
-      })
-    }
+    exploreMenu.push({
+      key: 'stake',
+      title: i18n._(t`xSOUVLA`),
+      link: '/bar',
+    })
 
     // if (featureEnabled(Feature.MEOWSHI, chainId)) {
     //   exploreMenu.push({
@@ -176,66 +145,6 @@ const useMenu: UseMenu = () => {
     //     ],
     //   })
     // }
-
-    if (featureEnabled(Feature.MISO, chainId)) {
-      mainItems.push({
-        key: 'launchpad',
-        title: i18n._(t`Launchpad`),
-        icon: <RocketIcon width={20} />,
-        items: [
-          {
-            key: 'marketplace',
-            title: i18n._(t`Marketplace`),
-            link: '/miso',
-          },
-          {
-            key: 'launch',
-            title: i18n._(t`Launch`),
-            link: '/miso/auction',
-          },
-        ],
-      })
-    }
-
-    let analyticsMenu: MenuItem = {
-      key: 'analytics',
-      title: i18n._(t`Analytics`),
-      icon: <TrendingUpIcon width={20} />,
-      items: [
-        {
-          key: 'dashboard',
-          title: 'Dashboard',
-          link: '/analytics/dashboard',
-        },
-        {
-          key: 'xsushi',
-          title: 'xSUSHI',
-          link: '/analytics/xsushi',
-        },
-        {
-          key: 'tokens',
-          title: 'Tokens',
-          link: '/analytics/tokens',
-        },
-        {
-          key: 'pairs',
-          title: 'Pairs',
-          link: '/analytics/pairs',
-        },
-      ],
-    }
-
-    if (featureEnabled(Feature.BENTOBOX, chainId)) {
-      analyticsMenu.items.push({
-        key: 'bentobox',
-        title: 'Bentobox',
-        link: '/analytics/bentobox',
-      })
-    }
-
-    if (featureEnabled(Feature.ANALYTICS, chainId)) {
-      mainItems.push(analyticsMenu)
-    }
 
     if (account) {
       mainItems.push({

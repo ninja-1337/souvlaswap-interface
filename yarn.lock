@@ -2816,11 +2816,6 @@
   dependencies:
     "@sushiswap/core-sdk" "1.0.0-canary.75"
 
-"@sushiswap/chainlink-whitelist@0.2.8":
-  version "0.2.8"
-  resolved "https://registry.npmjs.org/@sushiswap/chainlink-whitelist/-/chainlink-whitelist-0.2.8.tgz"
-  integrity sha512-YhhGfF/smND4jUdVWuTr3e9Np08zLyxrOfbQ6GkAhmrld4lWBs2sk4TV6oWSBWPbuUb3A2mw203uCnbMHpSoXw==
-
 "@sushiswap/core-sdk@1.0.0-canary.75":
   version "1.0.0-canary.75"
   resolved "https://registry.npmjs.org/@sushiswap/core-sdk/-/core-sdk-1.0.0-canary.75.tgz"
@@ -2846,46 +2841,6 @@
   version "29.1.0"
   resolved "https://registry.yarnpkg.com/@sushiswap/default-token-list/-/default-token-list-29.1.0.tgz#89d55f3d2225d90a01b6245475f57e0f0bd44dc5"
   integrity sha512-MWxe+AkMiCbFdeSF0kc1QyX9piFsVb8GDSU9BA8m6NjvhmSnRQ2sTBjIUzHQj4nf7MJX49RE6idUsT1aG2URYg==
-
-"@sushiswap/kashi-sdk@1.0.0-canary.51":
-  version "1.0.0-canary.51"
-  resolved "https://registry.npmjs.org/@sushiswap/kashi-sdk/-/kashi-sdk-1.0.0-canary.51.tgz"
-  integrity sha512-PK5Zs4XL6ZsfxCFcemSNpm1tNH0irp9FX+dTtJuyYImLp8tvqG0ew1xdP+iUcV/7+q+mag/pbLBsNxdjrz3YgA==
-  dependencies:
-    "@ethersproject/abi" "^5.4.0"
-    "@ethersproject/contracts" "^5.4.0"
-    "@sushiswap/bentobox-sdk" "1.0.0-canary.60"
-
-"@sushiswap/limit-order-pair-list@0.2.15":
-  version "0.2.15"
-  resolved "https://registry.npmjs.org/@sushiswap/limit-order-pair-list/-/limit-order-pair-list-0.2.15.tgz"
-  integrity sha512-G9w7oHw507tIVZzvewvcT5+RQcYOYA9YDc45dIhw8S3T4MrFDFhgbK4u00lNt8qI8+tu1nsoH7GWamA8xCk86Q==
-
-"@sushiswap/limit-order-sdk@1.0.0-canary.61":
-  version "1.0.0-canary.61"
-  resolved "https://registry.npmjs.org/@sushiswap/limit-order-sdk/-/limit-order-sdk-1.0.0-canary.61.tgz"
-  integrity sha512-Hlt2oVTw03sIF+dGMJS4XnYoYddJCKAghulhE8QKUbA0uXAtM9L7+z4eJkOfY6ENDt7CCdEhI2qAqdBWQ8Pzmw==
-  dependencies:
-    "@ethersproject/abi" "^5.4.0"
-    "@ethersproject/abstract-signer" "^5.4.0"
-    "@ethersproject/bytes" "^5.4.0"
-    "@ethersproject/contracts" "^5.4.0"
-    "@ethersproject/experimental" "^5.4.0"
-    "@ethersproject/signing-key" "^5.4.0"
-    "@ethersproject/transactions" "^5.4.0"
-    "@sushiswap/core-sdk" "1.0.0-canary.75"
-    eip-712 "^0.4.0"
-    isomorphic-unfetch "^3.0.0"
-
-"@sushiswap/miso-sdk@1.0.0-canary.50":
-  version "1.0.0-canary.50"
-  resolved "https://registry.npmjs.org/@sushiswap/miso-sdk/-/miso-sdk-1.0.0-canary.50.tgz"
-  integrity sha512-lQmh7gB9/QDtv7Y8sV5+ceHnfNKzyYCCk06g2m30MKTJwY4tGz612COqpBY4CKcPbIC2jZsGhuYPgcVm+dCeyg==
-
-"@sushiswap/miso@1.0.0-canary.42":
-  version "1.0.0-canary.42"
-  resolved "https://registry.npmjs.org/@sushiswap/miso/-/miso-1.0.0-canary.42.tgz"
-  integrity sha512-7eC5lrNoJ6xAPPU83HycBItL6IQ9KqvxBK6hiwhHOGIZPze9MmWIPi1P7IGRzeXjlEldwkP6CrcvlSiZ+xE7CA==
 
 "@sushiswap/sdk@^5.0.0-canary.109":
   version "5.0.0-canary.116"
@@ -7255,7 +7210,7 @@ ee-first@1.1.1:
   resolved "https://registry.npmjs.org/ee-first/-/ee-first-1.1.1.tgz"
   integrity sha1-WQxhFWsK4vTwJVcyoViyZrxWsh0=
 
-eip-712@^0.4.0, eip-712@^0.4.3:
+eip-712@^0.4.3:
   version "0.4.3"
   resolved "https://registry.npmjs.org/eip-712/-/eip-712-0.4.3.tgz"
   integrity sha512-RzHERjClqKWennbIFFfoxSTI/BB241R+Dm1FO6KP+NEcFODzApxZHaIXut4fgB4x+5SmQjdW577PfozFoHQ1FA==
@@ -10279,7 +10234,7 @@ isomorphic-fetch@2.2.1:
     node-fetch "^1.0.1"
     whatwg-fetch ">=0.10.0"
 
-isomorphic-unfetch@^3.0.0, isomorphic-unfetch@^3.1.0:
+isomorphic-unfetch@^3.1.0:
   version "3.1.0"
   resolved "https://registry.npmjs.org/isomorphic-unfetch/-/isomorphic-unfetch-3.1.0.tgz"
   integrity sha512-geDJjpoZ8N0kWexiwkX8F9NkTsXhetLPVbZFQ+JTW239QNOwvB0gniuR1Wc6f0AMTn7/mFGyXvHTifrCp/GH8Q==

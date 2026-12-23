@@ -33,7 +33,7 @@ const FarmListItem: FC<FarmListItem> = ({ farm, onClick }) => {
           </Typography>
           {farm?.pair?.type === PairType.SWAP && (
             <Typography variant="xs" className="text-low-emphesis">
-              {i18n._(t`SushiSwap Farm`)}
+              {i18n._(t`SouvlaSwap Farm`)}
             </Typography>
           )}
           {farm?.pair?.type === PairType.KASHI && (
