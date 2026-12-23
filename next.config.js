@@ -154,7 +154,11 @@ const SentryWebpackPluginOptions = {
 
 // Make sure adding Sentry options is the last code to run before exporting, to
 // ensure that your source maps include changes from all other Webpack plugins
-module.exports = withSentryConfig(withPWA(withBundleAnalyzer(nextConfig)), SentryWebpackPluginOptions)
+// Sentry was configured for SushiSwap's own Sentry project, which this fork can't upload to.
+// Only enable it when a SouvlaSwap Sentry project is configured.
+module.exports = process.env.SENTRY_PROJECT
+  ? withSentryConfig(withPWA(withBundleAnalyzer(nextConfig)), SentryWebpackPluginOptions)
+  : withPWA(withBundleAnalyzer(nextConfig))
 
 // Don't delete this console log, useful to see the config in Vercel deployments
 console.log('next.config.js', JSON.stringify(module.exports, null, 2))
