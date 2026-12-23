@@ -1,9 +1,12 @@
 import { Feature } from 'app/enums'
 import { ChainId } from 'souvlaswap-core-sdk'
 
-type FeatureMap = { readonly [chainId in ChainId]?: Feature[] }
+import { SEPOLIA_CHAIN_ID } from './souvla'
+
+type FeatureMap = { readonly [chainId: number]: Feature[] | undefined }
 
 const features: FeatureMap = {
+  [SEPOLIA_CHAIN_ID]: [Feature.AMM],
   [ChainId.ETHEREUM]: [
     Feature.AMM,
     Feature.LIQUIDITY_MINING,

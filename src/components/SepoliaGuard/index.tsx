@@ -1,5 +1,5 @@
 import Container from 'app/components/Container'
-import { SEPOLIA_CHAIN_ID } from 'app/config/souvla'
+import { SEPOLIA_CHAIN_ID, SOUVLA_DEX_DEPLOYED } from 'app/config/souvla'
 import { useActiveWeb3React } from 'app/services/web3'
 import Link from 'next/link'
 import { useRouter } from 'next/router'
@@ -7,7 +7,9 @@ import React, { FC, useState } from 'react'
 
 // Pages that work on Sepolia. Everything else (swap, pools, farms) relies on SDK data
 // that has no Sepolia entries, so show a notice instead of crashing.
-const SEPOLIA_PAGES = ['/bar', '/stake', '/portfolio', '/deploy-dex', '/404', '/500', '/_error']
+const SEPOLIA_PAGES = ['/bar', '/stake', '/portfolio', '/404', '/500', '/_error']
+// Swap and liquidity pages work once the SouvlaSwap factory/router are deployed on Sepolia
+const DEX_PAGES = ['/legacy/swap', '/legacy/add', '/legacy/remove', '/legacy/find', '/legacy/pool']
 
 const switchToEthereum = async () => {
   const eth = (window as any).ethereum
@@ -24,7 +26,8 @@ const SepoliaGuard: FC = ({ children }) => {
   const { pathname } = useRouter()
   const [switching, setSwitching] = useState(false)
 
-  if (chainId !== SEPOLIA_CHAIN_ID || SEPOLIA_PAGES.some((p) => pathname.startsWith(p))) {
+  const allowed = [...SEPOLIA_PAGES, ...(SOUVLA_DEX_DEPLOYED ? DEX_PAGES : [])]
+  if (chainId !== SEPOLIA_CHAIN_ID || allowed.some((p) => pathname.startsWith(p))) {
     return <>{children}</>
   }
 

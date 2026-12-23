@@ -1,6 +1,7 @@
 import DEFAULT_TOKEN_LIST from '@sushiswap/default-token-list'
 //check here1234
 import { TokenList } from '@uniswap/token-lists'
+import { SEPOLIA_CHAIN_ID, SEPOLIA_TOKENS } from 'app/config/souvla'
 import { UNSUPPORTED_LIST_URLS } from 'app/config/token-lists'
 import UNSUPPORTED_TOKEN_LIST from 'app/constants/token-lists/sushiswap-v2-unsupported.tokenlist.json'
 import { sortByListPriority } from 'app/functions/list'
@@ -44,7 +45,11 @@ export function listToTokenMap(list: TokenList): TokenAddressMap {
   return map
 }
 
-const TRANSFORMED_DEFAULT_TOKEN_LIST = listToTokenMap(DEFAULT_TOKEN_LIST)
+// Add SOUVLA, xSOUVLA and WETH on Sepolia to the default list
+const TRANSFORMED_DEFAULT_TOKEN_LIST = listToTokenMap({
+  ...DEFAULT_TOKEN_LIST,
+  tokens: [...DEFAULT_TOKEN_LIST.tokens, ...SEPOLIA_TOKENS],
+} as TokenList)
 
 export function useAllLists(): AppState['lists']['byUrl'] {
   return useAppSelector((state) => state.lists.byUrl)
@@ -82,6 +87,7 @@ function combineMaps(map1: TokenAddressMap, map2: TokenAddressMap): TokenAddress
     122: { ...map1[122], ...map2[122] }, // fuse
     40: { ...map1[40], ...map2[40] }, // telos
     1284: { ...map1[1284], ...map2[1284] }, // moonbeam
+    [SEPOLIA_CHAIN_ID]: { ...map1[SEPOLIA_CHAIN_ID], ...map2[SEPOLIA_CHAIN_ID] }, // sepolia
   }
 }
 

@@ -1,6 +1,7 @@
 // a list of tokens by chain
 import { ChainId, SUSHI, Token, WNATIVE } from 'souvlaswap-core-sdk'
 
+import { SEPOLIA_CHAIN_ID, SOUVLA_SEPOLIA, WETH_SEPOLIA } from './souvla'
 import * as ARBITRUM from './tokens/arbitrum'
 import * as AVALANCHE from './tokens/avalanche'
 import * as BSC from './tokens/bsc'
@@ -725,3 +726,12 @@ export const PINNED_PAIRS: {
     [ETHEREUM.DAI, ETHEREUM.USDT],
   ],
 }
+
+// Sepolia: SouvlaSwap DEX (SOUVLA/ETH)
+const SEPOLIA_BASES = [
+  new Token(SEPOLIA_CHAIN_ID, WETH_SEPOLIA, 18, 'WETH', 'Wrapped Ether'),
+  new Token(SEPOLIA_CHAIN_ID, SOUVLA_SEPOLIA, 18, 'SOUVLA', 'SouvlaToken'),
+]
+;(BASES_TO_CHECK_TRADES_AGAINST as { [chainId: number]: Token[] })[SEPOLIA_CHAIN_ID] = SEPOLIA_BASES
+;(COMMON_BASES as { [chainId: number]: Token[] })[SEPOLIA_CHAIN_ID] = SEPOLIA_BASES
+;(BASES_TO_TRACK_LIQUIDITY_FOR as { [chainId: number]: Token[] })[SEPOLIA_CHAIN_ID] = SEPOLIA_BASES
