@@ -29,12 +29,13 @@ const Desktop: FC = () => {
           <Container maxWidth="7xl" className="mx-auto">
             <div className="flex items-center justify-between gap-4 px-6">
               <div className="flex gap-4">
-                <div className="flex items-center w-6 mr-4">
+                <div className="flex items-center w-7 mr-4">
                   <Image
-                    src="https://raw.githubusercontent.com/ninja-1337/souvlaswap-interface/master/public/images/logo.svg"
+                    src="/images/logo-icon.png"
                     alt="SouvlaSwap logo"
-                    width="24px"
-                    height="24px"
+                    width="28px"
+                    height="28px"
+                    className="rounded-md"
                   />
                 </div>
                 {menu.map((node) => {

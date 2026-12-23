@@ -23,10 +23,11 @@ const Footer = () => {
             <div className="flex items-center justify-start gap-2">
               <div className="">
                 <Image
-                  src="https://raw.githubusercontent.com/ninja-1337/souvlaswap-interface/master/public/images/logo.svg"
+                  src="/images/logo-icon.png"
                   alt="SouvlaSwap logo"
                   width="32px"
                   height="32px"
+                  className="rounded-lg"
                 />
               </div>
               <Typography variant="h2" weight={700} className="tracking-[0.02em] scale-y-90 hover:text-high-emphesis">

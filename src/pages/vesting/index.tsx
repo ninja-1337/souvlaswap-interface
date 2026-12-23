@@ -46,7 +46,7 @@ const Vesting = () => {
   return (
     <>
       <Head>
-        <title>Vesting | Sushi</title>
+        <title>Vesting | SouvlaSwap</title>
         <meta name="description" content="Vesting..." />
         <meta key="twitter:description" name="twitter:description" content="Vesting..." />
         <meta key="og:description" property="og:description" content="Vesting..." />

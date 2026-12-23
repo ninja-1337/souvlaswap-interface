@@ -6,7 +6,7 @@ export default function Saave() {
   return (
     <Container id="saave-page" className="py-4 md:py-8 lg:py-12" maxWidth="2xl">
       <Head>
-        <title>Saave | Sushi</title>
+        <title>Saave | SouvlaSwap</title>
         <meta key="description" name="description" content="SushiSwap Saave..." />
         <meta key="twitter:description" name="twitter:description" content="SushiSwap Saave..." />
         <meta key="og:description" property="og:description" content="SushiSwap Saave..." />

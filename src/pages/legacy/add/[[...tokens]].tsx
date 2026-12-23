@@ -382,7 +382,7 @@ export default function Add() {
   return (
     <>
       <Head>
-        <title>Add Liquidity | Sushi</title>
+        <title>Add Liquidity | SouvlaSwap</title>
         <meta
           key="description"
           name="description"

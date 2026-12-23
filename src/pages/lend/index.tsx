@@ -41,7 +41,7 @@ export default function Lend() {
   return (
     <LendLayout>
       <Head>
-        <title>Lend | Sushi</title>
+        <title>Lend | SouvlaSwap</title>
         <meta
           key="description"
           name="description"

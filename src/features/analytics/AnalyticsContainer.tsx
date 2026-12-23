@@ -8,7 +8,7 @@ export default function AnalyticsContainer({ children }): JSX.Element {
   return (
     <>
       <Head>
-        <title>Sushi Analytics | Sushi</title>
+        <title>Sushi Analytics | SouvlaSwap</title>
         <meta name="description" content="SushiSwap Liquidity Pair (SLP) Analytics by Sushi" />
       </Head>
 

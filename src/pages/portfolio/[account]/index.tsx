@@ -21,7 +21,7 @@ const Portfolio = () => {
   return (
     <>
       <Head>
-        <title>{i18n._(t`Portfolio`)} | Sushi</title>
+        <title>{i18n._(t`Portfolio`)} | SouvlaSwap</title>
         <meta
           key="description"
           name="description"

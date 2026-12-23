@@ -27,13 +27,14 @@ const Mobile: FC = () => {
           <div className="p-2 rounded-full hover:bg-white/10">
             <MenuIcon width={28} className="text-white cursor-pointer hover:text-white" onClick={() => setOpen(true)} />
           </div>
-          <div className="flex items-center w-6 mr-1">
+          <div className="flex items-center w-7 mr-1">
             <Link href="/swap" passHref={true}>
               <Image
-                src="https://raw.githubusercontent.com/ninja-1337/souvlaswap-interface/master/public/images/logo.svg"
+                src="/images/logo-icon.png"
                 alt="SouvlaSwap logo"
-                width="24px"
-                height="24px"
+                width="28px"
+                height="28px"
+                className="rounded-md"
               />
             </Link>
           </div>
