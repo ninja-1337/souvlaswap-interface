@@ -1,3 +1,4 @@
+import '../polyfills/server-navigator'
 import '../bootstrap'
 import '../styles/index.css'
 
