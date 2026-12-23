@@ -1,3 +1,4 @@
+import { SEPOLIA_CHAIN_ID, SEPOLIA_EXPLORER } from 'app/config/souvla'
 import { ChainId } from 'souvlaswap-core-sdk'
 
 const explorers = {
@@ -214,6 +215,8 @@ export function getExplorerLink(
 ): string {
   if (!chainId) return ''
 
-  const chain = chains[chainId]
+  // Sepolia isn't in the SDK's ChainId enum, so it has no entry in `chains`
+  const chain = (chainId as number) === SEPOLIA_CHAIN_ID ? { link: SEPOLIA_EXPLORER, builder: explorers.etherscan } : chains[chainId]
+  if (!chain) return ''
   return chain.builder(chain.link, data, type)
 }

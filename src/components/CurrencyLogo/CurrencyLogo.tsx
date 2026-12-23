@@ -1,5 +1,6 @@
 // @ts-nocheck
 import { ChainId, Currency, WNATIVE } from '@sushiswap/core-sdk'
+import { SEPOLIA_CHAIN_ID } from 'app/config/souvla'
 import useHttpLocations from 'app/hooks/useHttpLocations'
 import { WrappedTokenInfo } from 'app/state/lists/wrappedTokenInfo'
 import React, { FunctionComponent, useMemo } from 'react'
@@ -71,7 +72,8 @@ const MovrLogo = 'https://raw.githubusercontent.com/sushiswap/logos/main/token/m
 const FuseLogo = 'https://raw.githubusercontent.com/sushiswap/logos/main/token/fuse.jpg'
 const TelosLogo = 'https://raw.githubusercontent.com/sushiswap/logos/main/token/telos.jpg'
 
-const LOGO: Record<ChainId, string> = {
+const LOGO: Record<number, string> = {
+  [SEPOLIA_CHAIN_ID]: EthereumLogo,
   [ChainId.ETHEREUM]: EthereumLogo,
   [ChainId.KOVAN]: EthereumLogo,
   [ChainId.RINKEBY]: EthereumLogo,
