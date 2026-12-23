@@ -7,7 +7,7 @@ import React, { FC, useState } from 'react'
 
 // Pages that work on Sepolia. Everything else (swap, pools, farms) relies on SDK data
 // that has no Sepolia entries, so show a notice instead of crashing.
-const SEPOLIA_PAGES = ['/bar', '/stake', '/portfolio', '/404', '/500', '/_error']
+const SEPOLIA_PAGES = ['/bar', '/stake', '/portfolio', '/deploy-dex', '/404', '/500', '/_error']
 
 const switchToEthereum = async () => {
   const eth = (window as any).ethereum
