@@ -1,11 +1,13 @@
 import { AbstractConnector } from '@web3-react/abstract-connector'
 import { InjectedConnector } from '@web3-react/injected-connector'
+import { SEPOLIA_CHAIN_ID } from 'app/config/souvla'
 import { NetworkConnector } from 'app/entities/connectors'
 import { ChainId } from 'souvlaswap-core-sdk'
 
 import RPC from './rpc'
 
-const supportedChainIds = Object.values(ChainId) as number[]
+// Sepolia isn't in the SDK's ChainId enum; it's where the Souvla Bar lives now
+const supportedChainIds = [...(Object.values(ChainId) as number[]), SEPOLIA_CHAIN_ID]
 
 export const network = new NetworkConnector({
   defaultChainId: 1,

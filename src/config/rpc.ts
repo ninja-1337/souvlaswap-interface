@@ -1,3 +1,4 @@
+import { SEPOLIA_CHAIN_ID, SEPOLIA_RPC_URL } from 'app/config/souvla'
 import { ChainId } from 'souvlaswap-core-sdk'
 
 const RPC = {
@@ -31,6 +32,7 @@ const RPC = {
   [ChainId.MOONRIVER]: 'https://rpc.moonriver.moonbeam.network',
   [ChainId.TELOS]: 'https://mainnet.telos.net/evm',
   [ChainId.MOONBEAM]: 'https://rpc.api.moonbeam.network',
+  [SEPOLIA_CHAIN_ID]: SEPOLIA_RPC_URL,
 }
 
 export default RPC

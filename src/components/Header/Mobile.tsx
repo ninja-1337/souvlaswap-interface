@@ -86,7 +86,7 @@ const Mobile: FC = () => {
                               <Link href="/portfolio" passHref={true}>
                                 <a className="hidden px-3 text-high-emphesis text-bold md:block">
                                   {/*@ts-ignore*/}
-                                  {userEthBalance?.toSignificant(4)} {NATIVE[chainId || 1].symbol}
+                                  {userEthBalance?.toSignificant(4)} {NATIVE[chainId || 1]?.symbol ?? 'ETH'}
                                 </a>
                               </Link>
                             )}

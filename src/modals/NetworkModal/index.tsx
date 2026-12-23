@@ -3,6 +3,7 @@ import { useLingui } from '@lingui/react'
 import HeadlessUiModal from 'app/components/Modal/HeadlessUIModal'
 import Typography from 'app/components/Typography'
 import { NETWORK_ICON, NETWORK_LABEL } from 'app/config/networks'
+import { SEPOLIA_CHAIN_ID, SEPOLIA_RPC_URL } from 'app/config/souvla'
 import { classNames } from 'app/functions'
 import { useActiveWeb3React } from 'app/services/web3'
 import { ApplicationModal } from 'app/state/application/actions'
@@ -25,6 +26,17 @@ export const SUPPORTED_NETWORKS: {
     blockExplorerUrls: string[]
   }
 } = {
+  [SEPOLIA_CHAIN_ID]: {
+    chainId: '0xaa36a7',
+    chainName: 'Sepolia',
+    nativeCurrency: {
+      name: 'Sepolia Ether',
+      symbol: 'ETH',
+      decimals: 18,
+    },
+    rpcUrls: [SEPOLIA_RPC_URL],
+    blockExplorerUrls: ['https://sepolia.etherscan.io'],
+  },
   [ChainId.ETHEREUM]: {
     chainId: '0x1',
     chainName: 'Ethereum',
@@ -238,7 +250,8 @@ const NetworkModal: FC = () => {
             ChainId.OKEX,
             ChainId.HECO,
             ChainId.PALM,
-          ].map((key: ChainId, i: number) => {
+            SEPOLIA_CHAIN_ID,
+          ].map((key: number, i: number) => {
             if (chainId === key) {
               return (
                 <div

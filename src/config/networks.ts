@@ -1,3 +1,4 @@
+import { SEPOLIA_CHAIN_ID } from 'app/config/souvla'
 import { ChainId } from 'souvlaswap-core-sdk'
 
 const Arbitrum = 'https://raw.githubusercontent.com/sushiswap/icons/master/network/arbitrum.jpg'
@@ -23,6 +24,7 @@ const Fuse = 'https://raw.githubusercontent.com/sushiswap/icons/master/network/f
 const Telos = 'https://raw.githubusercontent.com/sushiswap/icons/master/network/telos.jpg'
 
 export const NETWORK_ICON = {
+  [SEPOLIA_CHAIN_ID]: Mainnet,
   [ChainId.ETHEREUM]: Mainnet,
   [ChainId.ROPSTEN]: Ropsten,
   [ChainId.RINKEBY]: Rinkeby,
@@ -54,7 +56,8 @@ export const NETWORK_ICON = {
   [ChainId.MOONBEAM]: Moonbeam,
 }
 
-export const NETWORK_LABEL: { [chainId in ChainId]?: string } = {
+export const NETWORK_LABEL: { [chainId: number]: string | undefined } = {
+  [SEPOLIA_CHAIN_ID]: 'Sepolia',
   [ChainId.ETHEREUM]: 'Ethereum',
   [ChainId.RINKEBY]: 'Rinkeby',
   [ChainId.ROPSTEN]: 'Ropsten',
